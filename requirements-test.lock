@@ -1,0 +1,4 @@
+# Optional test tools, installed separately from the inference environment.
+pytest==7.4.4
+pluggy==1.4.0
+iniconfig==1.1.1

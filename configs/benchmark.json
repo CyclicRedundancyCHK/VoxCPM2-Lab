@@ -1,0 +1,12 @@
+{
+  "prompts": [
+    "春天到了，我们去河边散步吧。",
+    "Meet Ms. Green at four this afternoon.",
+    "请把 blue box 放在 3 号桌上。",
+    "请在上午九点十五分到二楼的会议室集合，记得带上你的蓝色笔记本和昨天在实验课上记录的结果，老师会和大家一起检查数据，看看两种不同的实验方法会让观察到的现象发生怎样的变化。",
+    "第一段说 hello。第二段说 welcome。第三段说 goodbye。",
+    "One, red. Two, blue. Three, green. Four, yellow. Five, black. Six, white. Seven, pink. Eight, gray. Nine, orange. Ten, purple."
+  ],
+  "variants": [{"name":"baseline","cfg":2.0,"steps":10}],
+  "seed":42, "repeat":1
+}

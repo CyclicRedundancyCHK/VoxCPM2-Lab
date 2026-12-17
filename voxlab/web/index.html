@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__SESSION__">
+<title>声音实验室 · VoxCPM2</title>
+<link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="head">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M8 18v4m6-10v16m6-21v26m6-18v10m6-8v6" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg>VoxCPM<span>2</span><b>声音实验室</b></div>
+  <nav><button data-page="listen" class="selected"><i data-i="phones"></i>样音对照</button><button data-page="new"><i data-i="sliders"></i>新建实验</button><button data-page="monitor"><i data-i="chart"></i>训练监控</button></nav>
+  <div id="server"><span class="led"></span>本机运行</div>
+</div></header>
+<div id="alert" role="status" hidden></div>
+<main>
+<section id="listen" class="page">
+ <aside>
+   <div class="railTop"><h2>实验记录</h2><button class="icon" id="refresh" title="刷新记录" aria-label="刷新记录"><i data-i="refresh"></i></button></div>
+   <div class="search"><i data-i="search"></i><input type="search" id="filter" placeholder="查找实验" aria-label="查找实验"></div>
+   <div id="list"></div>
+   <button class="outline grow" id="create"><i data-i="plus"></i>新建实验</button>
+ </aside>
+ <div class="workspace">
+  <div id="empty" hidden><h1>还没有可试听的样音</h1><p>新建一次实验，或在命令行中运行 lab.cmd compare。</p></div>
+  <div id="session" hidden>
+   <div class="spread heading">
+    <div><div class="idline" id="runID"></div><h1 id="runTitle"></h1></div>
+    <div class="row"><button id="blind" class="outline" aria-pressed="false"><i data-i="eye"></i>盲听模式</button><button id="export" class="outline"><i data-i="download"></i>导出评分</button></div>
+   </div>
+   <article class="player">
+    <div class="spread topTools">
+     <div class="row"><h2>同步试听</h2><span class="format">48 kHz · 单声道</span></div>
+     <div class="row"><button class="icon" id="prev" aria-label="上一条"><i data-i="left"></i></button><select id="sentence" aria-label="对照文本和轮次"></select><button class="icon" id="next" aria-label="下一条"><i data-i="right"></i></button></div>
+    </div>
+    <div id="lanes"></div>
+    <div class="transport">
+     <button id="restart" class="icon" aria-label="回到开头" title="回到开头"><i data-i="restart"></i></button>
+     <button id="play" class="primary round" aria-label="播放"></button>
+     <div id="time">0.00 / 0.00 s</div>
+     <div class="switch"><button id="a" aria-label="切换到 A">A</button><button id="b" aria-label="切换到 B">B</button></div>
+     <div class="hint"><kbd>空格</kbd> 播放 <kbd>A</kbd> <kbd>B</kbd> 切换</div>
+    </div>
+    <div id="rate" class="spread" hidden>
+       <span>当前样音的自然度 <small>1 生硬 · 5 自然</small></span><div id="scores" class="row"></div>
+    </div>
+   </article>
+   <article id="results">
+    <div class="spread"><h2 id="tableTitle">候选排名</h2><small id="order"></small></div>
+    <div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+    <p id="tableNote"></p>
+   </article>
+   <div id="instructions" hidden>盲听时隐藏候选参数和排名。用 A、B 切换样音，评分保存在此浏览器中，退出盲听后可对照参数。</div>
+  </div>
+ </div>
+</section>
+<section class="page narrow" id="new" hidden>
+ <div class="spread heading"><div><div class="idline">VOXCPM2 · NATIVE</div><h1>新建实验</h1></div>
+  <div class="switch"><button id="tuneTab" aria-pressed="true">参数搜索</button><button id="trainTab" aria-pressed="false">LoRA 训练</button></div>
+ </div>
+ <div class="forms">
+  <article>
+   <form id="tuneForm">
+    <h2>合成设置</h2>
+    <label>测试文本 <small>每行一句</small><textarea id="prompts" required rows="4">春天到了，我们去河边散步吧。
+请把 blue box 放在 3 号桌上。</textarea></label>
+    <div class="cols">
+     <label>CFG <small>逗号分隔</small><input id="cfg" required value="2, 1.6"></label>
+     <label>扩散步数 <small>2 至 100</small><input id="steps" required value="10, 6"></label>
+     <label>参考模式<select id="mode"><option value="continuation">续写</option><option value="reference">音色参考</option><option value="ref_continuation">参考与续写</option><option value="all">全部三种模式</option></select></label>
+     <label>随机种子<input type="number" min="0" max="2147483647" id="seed" required value="42"></label>
+    </div>
+    <label>模型<select id="adapter"></select></label>
+    <label class="check" id="authBox" hidden><input type="checkbox" id="authorised">我已获授权使用这个适配器</label>
+    <label class="check"><input type="checkbox" id="evaluate" checked>离线评估字错率与参考音色相似度</label>
+    <div class="spread submit"><small id="count"></small><button class="primary"><i data-i="play"></i>开始合成</button></div>
+   </form>
+   <form id="trainForm" hidden>
+    <h2>LoRA 训练</h2>
+    <label>训练清单<select id="manifest" required></select></label>
+    <p>将 UTF-8 清单和已授权的录音放在项目 data 目录内。每行包含 audio 相对路径和对应的 text 原文。</p>
+    <div class="cols">
+     <label>Rank<select id="rank"><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+     <label>学习率<input type="number" id="lr" step="any" min="0.000000001" max="0.01" required value="0.0001"></label>
+     <label>计划步数<input type="number" id="trainSteps" min="1" max="100000" required value="100"></label>
+     <label>随机种子<input type="number" id="trainSeed" min="0" max="2147483647" required value="42"></label>
+    </div>
+    <label class="check"><input type="checkbox" required id="consent">我已获得录音本人知情同意，可用于模型训练</label>
+    <div class="spread submit"><small>预检通过后开始训练</small><button class="primary"><i data-i="play"></i>开始训练</button></div>
+   </form>
+  </article>
+  <div><article class="explain"><h2>运行条件</h2><p id="explain"></p><p>同一时间运行一项 GPU 任务。已启动的流式引擎需先手动停止。</p></article>
+  <article class="explain"><h2>当前任务</h2><p class="job"></p><button class="outline" id="watch">查看进度</button></article></div>
+ </div>
+</section>
+<section class="page narrow" id="monitor" hidden>
+ <div class="heading"><div class="idline">VOXCPM2 · LOCAL</div><h1>训练监控</h1></div>
+ <article class="status"><div class="spread"><h2>当前任务</h2><button class="outline" id="toResults">查看样音</button></div><p class="job"></p><progress id="progress" hidden></progress></article>
+ <article id="history">
+   <div class="spread"><h2>训练损失</h2><select id="training" aria-label="训练记录"></select></div>
+   <div id="stats"></div><canvas id="loss" role="img" aria-label="训练损失曲线"></canvas>
+   <div class="spread"><p id="dataset"></p><button class="outline" id="choose">用此适配器对照</button></div>
+ </article>
+</section>
+</main>
+</body>
+</html>

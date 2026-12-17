@@ -1,0 +1,100 @@
+{
+  "source": "云兜机器人",
+  "date": "2026-12-17",
+  "head": "997cc664191dd65c1aedb491aa7c39c19b764633",
+  "snapshot": "working tree including local edits",
+  "files": {
+    "requirements-tts-wsl.lock": {
+      "sha256": "19b4c07f61321decf45713eb2bbe71c3b39911d803796e12aebb0dd49fd9c110",
+      "to": "requirements-tts-wsl.lock"
+    },
+    "docs/voxcpm2-model-manifest.json": {
+      "sha256": "6ef632733f2f3084824db309801e3236befc6adf8a0407b28a11b15899c5ff1b",
+      "to": "docs/voxcpm2-model-manifest.json"
+    },
+    "scripts/voxcpm2/deploy.yaml": {
+      "sha256": "3d74d852bae288c6d32678abe0166bafe1311eabba5ce8d5110b442bcb695422",
+      "to": "scripts/voxcpm2/deploy.yaml"
+    },
+    "scripts/voxcpm2/model_artifacts.py": {
+      "sha256": "ba9a2b28f035ebb6bcfd0a27b4b573e7467a6804575ea1de31dc2387e37be6cd",
+      "to": "scripts/voxcpm2/model_artifacts.py"
+    },
+    "scripts/voxcpm2/patch_cancellation.py": {
+      "sha256": "365729c5e9745b4c0097bcd2649c340b08822586466e615754149f36933f667c",
+      "to": "scripts/voxcpm2/patch_cancellation.py"
+    },
+    "scripts/voxcpm2/runtime.py": {
+      "sha256": "a145685d5017dea94ad67e7b548c36af77cd4b2972b091d3b207ef3145337301",
+      "to": "scripts/voxcpm2/runtime.py"
+    },
+    "scripts/voxcpm2/setup.sh": {
+      "sha256": "44cdda9fe3a1b41e3e3ad1b1b18eea924799dd8edcd83d857f1ec37e82093be0",
+      "to": "scripts/voxcpm2/setup.sh"
+    },
+    "scripts/voxcpm2/setup_runtime.py": {
+      "sha256": "99b932940a5bab9354046c56fabc12529f81d34aaa5eeacf3780447bb3de4107",
+      "to": "scripts/voxcpm2/setup_runtime.py"
+    },
+    "tests/test_tts_cancellation_patch.py": {
+      "sha256": "2a8dda1ab60ec9fe194d4e80c085ab3790e33ba6be996608b353d38a3349ea66",
+      "to": "tests/test_tts_cancellation_patch.py"
+    },
+    "tests/test_tts_realtime_faults.py": {
+      "sha256": "dcf3769ac2ac9e21a2f60ab2c089ba2e68f08983ef6c1969904a4344e779133d",
+      "to": "tests/test_tts_realtime_faults.py"
+    },
+    "yundou_bot/voice/assets/yundou-neutral-v1.wav": {
+      "sha256": "6930e07182ed6a9410fcfa2add3089ba227d0ed35c074dccfd6eaf67e8fdae2b",
+      "to": "voxlab/voice/assets/yundou-neutral-v1.wav"
+    },
+    "yundou_bot/voice/audio.py": {
+      "sha256": "4c791804a361a09230b415537b78e85445abebcd3a514afb54577c4b44e50a46",
+      "to": "voxlab/voice/audio.py"
+    },
+    "yundou_bot/voice/default_voice.py": {
+      "sha256": "3807a1631685173ceee976e6b5ce3a8d047eb046e52d15b07c183f4d8974141d",
+      "to": "voxlab/voice/default_voice.py"
+    },
+    "yundou_bot/voice/http_stream.py": {
+      "sha256": "50b55a2029b1a3afa5e345e5b6475dad595d5c08169737d27fd04d2be95abf6d",
+      "to": "voxlab/voice/http_stream.py"
+    },
+    "yundou_bot/voice/protocol.py": {
+      "sha256": "8d05f13c716f3a4b0bb343c830e4d517d155d92f99985083821c9a2d6ba44f70",
+      "to": "voxlab/voice/protocol.py"
+    },
+    "yundou_bot/voice/realtime.py": {
+      "sha256": "d05214680007fcbb9044bbfc74929c63756b854e0610b9ff155a0b14cb958f9d",
+      "to": "voxlab/voice/realtime.py"
+    },
+    "yundou_bot/voice/settings.py": {
+      "sha256": "4eee2c9ea9f13a49e06579b29eb0b5710789871855b824f1a8e07fe9b25f18e8",
+      "to": "voxlab/voice/settings.py"
+    },
+    "yundou_bot/voice/service.py": {
+      "sha256": "ade281987586f49f5f8579918144d6b9d3262673465dd5454fcd43a7bdfe0fbd",
+      "to": "voxlab/voice/service.py"
+    },
+    "yundou_bot/voice/routes.py": {
+      "sha256": "58879fc48f9b848171b45842749c7d6b9a272f235d021e15d5115708817fb687",
+      "to": "voxlab/gateway.py"
+    },
+    "yundou_bot/errors.py": {
+      "sha256": "b53ccb40ac89cb3f3b73da22305164c6088bcfa95bb242bc6ab56aae725e0198",
+      "to": "voxlab/errors.py"
+    },
+    "scripts/tts_live_smoke.py": {
+      "sha256": "4bd0cc94d1909e4673601567e5bf0d4d08ce722bbe2fed9370d752c3d13f1287",
+      "to": "voxlab/smoke.py"
+    },
+    "docs/TTS.md": {
+      "sha256": "049d79ddffe83c765233cdb69d5544d3468f3430b2504c6bd8477929ef4a4468",
+      "to": null
+    },
+    "tests/test_tts_api.py": {
+      "sha256": "1d88356e51400a4513667c8a958d6424630a5e3fc28e559097c2a0fc404c9f45",
+      "to": "tests/test_voice_inputs.py"
+    }
+  }
+}

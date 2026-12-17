@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "repeat": 2,
+  "prompts": [
+    "走过这座小桥，就能看见河边的那棵银杏树。",
+    "把 blue box 放到桌上，然后按 Start。"
+  ],
+  "variants": [
+    {"name": "baseline", "cfg": 2.0, "steps": 10, "mode": "continuation"},
+    {"name": "steps6", "cfg": 2.0, "steps": 6, "mode": "continuation"},
+    {"name": "cfg16", "cfg": 1.6, "steps": 10, "mode": "continuation"}
+  ]
+}

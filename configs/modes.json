@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "repeat": 1,
+  "prompts": ["风把院子里的落叶吹到了门口。"],
+  "variants": [
+    {"name": "prompt", "mode": "continuation"},
+    {"name": "ref", "mode": "reference"},
+    {"name": "both", "mode": "ref_continuation"}
+  ]
+}

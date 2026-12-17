@@ -1,0 +1,8 @@
+{
+  "prompts": ["春天到了，我们去河边散步吧。", "请把 blue box 放在 3 号桌上。"],
+  "cfg": [2.0, 1.6],
+  "steps": [10, 6],
+  "modes": ["continuation"],
+  "seed": 42,
+  "repeat": 1
+}

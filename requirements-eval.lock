@@ -1,0 +1,4 @@
+speechbrain==1.1.0
+hyperpyyaml==1.2.2
+ruamel.yaml==0.18.16
+ruamel.yaml.clib==0.2.14

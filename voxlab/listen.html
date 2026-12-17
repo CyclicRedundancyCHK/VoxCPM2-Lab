@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>试听对照 · VoxCPM2</title>
+<style>
+:root{--ink:#142747;--dim:#536585;--paper:#edf2f6;--blue:#2c53e4;--teal:#00766e;--rule:#d4dee9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--rule);border-radius:8px;padding:9px 14px;min-height:42px}
+button:hover,select:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+main{max-width:1180px;margin:auto;padding:28px 40px 50px}header,nav,.controls,footer,.info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,nav{justify-content:space-between}header{margin-bottom:38px}.logo{display:flex;align-items:center;gap:11px;font:700 18px "Segoe UI",sans-serif;letter-spacing:-.5px}
+.logo svg{width:37px;color:var(--blue)}.logo span{font-weight:400;margin-left:2px;letter-spacing:.1em;font-size:14px}
+.data,.duration,.index,small{font:14px/1.5 Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums}.data,small,footer,p{color:var(--dim)}
+h1{font:700 clamp(24px,3vw,35px)/1.45 "Segoe UI Variable Display","Microsoft YaHei",sans-serif;letter-spacing:-.02em;margin:22px 0 28px;overflow-wrap:anywhere}
+.controls{gap:8px}.controls>label{color:var(--dim);font-size:14px}select{margin-left:8px}.panel{background:white;border:1px solid var(--rule);border-radius:18px;overflow:hidden;box-shadow:0 16px 42px #14274708}
+.strip{display:grid;align-items:center;grid-template-columns:172px 1fr 106px 84px;gap:20px;padding:23px 26px;border-bottom:1px solid var(--rule)}
+.strip:last-child{border:0}.strip.current{background:#f2f6ff;box-shadow:inset 4px 0 var(--blue)}.strip.current .index{color:var(--blue)}
+.index{font-size:25px;font-weight:700;line-height:1}.meta{display:grid;gap:5px;min-width:0}.meta small{font-size:12px;line-height:1.3;overflow-wrap:anywhere}.play{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--ink);border:0;color:white;flex:none;padding:0}
+.current .play,.play:hover,button.on{background:var(--blue);color:white}.play svg{width:18px}.audio{height:96px;position:relative;display:flex;align-items:center;background:repeating-linear-gradient(to right,#53658520 0 1px,transparent 1px 10%)}
+.audio svg{height:100%;color:var(--dim);display:block}.current .audio svg{color:var(--blue)}
+.audio input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:crosshair}.audio:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+.line{height:100%;position:absolute;left:0;top:0;width:2px;background:var(--teal);display:none;pointer-events:none}.line:before{content:"";display:block;position:absolute;left:-3px;border:4px solid transparent;border-top:7px solid var(--teal)}
+.duration{font-size:19px;line-height:1.3}.duration small{display:block;font-size:13px;margin-top:7px}.pick{border-radius:100px;font-size:14px;padding:7px 10px;min-width:76px}
+.pick[aria-pressed=true]{color:var(--teal);background:#e3f5f0;border-color:var(--teal);font-weight:bold}
+#blind[aria-pressed=true]{background:var(--ink);color:white}#result{color:var(--teal)}#status{min-height:23px;margin:12px 0 4px;font-size:14px}
+footer{margin-top:14px;font-size:13px}footer p{max-width:730px;margin:0}#save{color:var(--blue)}a{color:var(--dim)}.sound{display:none}
+@media(max-width:880px){.strip{grid-template-columns:150px 1fr 86px;gap:9px 16px;padding:16px 20px}.audio{grid-column:1 / -1;grid-row:2;height:70px}.duration{justify-self:end;text-align:right}.duration small{display:inline;margin-left:16px}.pick{justify-self:end}main{padding:22px}.meta{display:flex;align-items:center;gap:8px}.info{flex-wrap:nowrap}.index{font-size:20px}}
+@media(max-width:570px){header{margin:0 0 22px}.logo span,header>.data{display:none}main{padding:18px 14px}.controls{gap:6px}h1{font-size:23px;margin:15px 0 17px}nav{gap:8px}button,select{font-size:14px;min-height:38px;padding:7px 10px}.strip{grid-template-columns:1fr auto auto;padding:16px;gap:10px}.info{gap:8px}.play{width:39px;height:39px}.meta{display:grid;gap:2px}.duration{font-size:15px}.duration small{margin:3px 0 0;font-size:12px;display:block}.pick{min-width:65px}.audio{height:56px}.controls select{margin-left:4px}footer{margin:0}}
+</style>
+<main>
+<header><div class="logo"><svg viewBox="0 0 36 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M3 13v5m6-11v16M15 3v24m6-17v10m6-13v16m6-10v5"/></svg>VoxCPM2 <span>试听对照</span></div><div class="data">48 kHz　/　16 bit　/　MONO</div></header>
+<nav><div class="controls"><label>测试句<select id="prompt"></select></label><label>轮次<select id="round"></select></label></div>
+<div class="controls"><button id="loop" aria-pressed="false">循环播放</button><button id="blind" aria-pressed="false">盲听</button></div></nav>
+<h1 id="title"></h1>
+<section class="panel" id="tracks" aria-label="同一句的参数对照"></section>
+<p id="status" aria-live="polite"></p>
+<footer><p>点击波形定位，切换播放键可从同一秒续听。RTF 表示合成耗时与音频时长之比，越小越快。<br>每组可选一个偏好，刷新后清空。<span id="result"></span></p>
+<div class="controls"><a href="metrics.csv">原始数据</a><button id="save">导出偏好</button></div></footer>
+<audio class="sound" id="player" preload="metadata"></audio>
+</main>
+<script>
+const data=/*DATA*/null;
+const id=s=>document.getElementById(s), audio=id('player'), choices=new Map(), groups=new Map();
+const playIcon='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2v16l14-8z"/></svg>';
+const pauseIcon='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 2h5v16H3zm9 0h5v16h-5z"/></svg>';
+let active=null,rows=[],key='',max=0,blind=false,loop=false,frame=0;
+for(const t of data.tracks){
+  const k=t.prompt+'-'+t.repeat;
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(t);
+}
+function options(name,prop){
+  const list=[...new Set(data.tracks.map(t=>t[prop]))].sort((a,b)=>a-b);
+  for(const x of list)id(name).add(new Option(x+' / '+list.length,x));
+  id(name).onchange=show;
+}
+function reset(){audio.pause();audio.removeAttribute('src');audio.load();active=null;id('status').textContent=''}
+function buttons(){
+  for(const r of rows){
+    const on=r===active,playing=on&&!audio.paused;
+    r.el.classList.toggle('current',on);
+    r.btn.innerHTML=playing?pauseIcon:playIcon;
+    r.btn.setAttribute('aria-label',(playing?'暂停 ':'播放 ')+r.label);
+    const chosen=choices.get(key)===r.t;
+    r.pick.textContent=chosen?'已选中':'偏好';
+    r.pick.setAttribute('aria-pressed',String(chosen));
+  }
+  id('result').textContent='已选 '+choices.size+' / '+groups.size+' 组';
+}
+function marker(){
+  cancelAnimationFrame(frame);
+  for(const r of rows){
+    r.line.style.display=active?'block':'none';
+    r.line.style.left=100*audio.currentTime/max+'%';
+    r.range.value=audio.currentTime;
+  }
+  if(!audio.paused)frame=requestAnimationFrame(marker);
+}
+function play(r,sec){
+  if(active===r && sec===undefined && !audio.paused){audio.pause();return}
+  if(sec===undefined)sec=active&&!audio.ended?audio.currentTime:0;
+  if(active!==r){audio.src=r.t.wav;active=r}
+  audio.currentTime=sec>=r.t.seconds?0:sec;
+  audio.play().catch(e=>{if(e.name!=='AbortError')id('status').textContent='播放失败，请检查同目录下的 WAV 文件。'});
+  buttons();
+}
+function show(reveal=false){
+  reset();key=id('prompt').value+'-'+id('round').value;
+  const items=reveal===true?rows.map(r=>r.t):[...groups.get(key)].sort((a,b)=>a.variant.localeCompare(b.variant));
+  if(blind)for(let i=items.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
+  max=Math.max(...items.map(t=>t.seconds));
+  id('title').textContent=data.prompts?.[items[0].prompt-1]||'测试句 '+items[0].prompt+' · 第 '+items[0].repeat+' 轮';
+  id('tracks').replaceChildren();
+  rows=items.map((t,i)=>{
+    const el=document.createElement('div'),label=i<26?String.fromCharCode(65+i):String(i+1);
+    el.className='strip';
+    el.innerHTML='<div class="info"><button class="play"></button><div class="meta"><div class="index"></div><small></small></div></div><div class="audio"><svg viewBox="0 0 880 200" preserveAspectRatio="none" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.4"/></svg><i class="line"></i><input type="range" min="0" step="0.01" value="0"></div><div class="duration"></div><button class="pick"></button>';
+    const q=s=>el.querySelector(s), r={t,el,label,btn:q('.play'),pick:q('.pick'),line:q('.line'),range:q('input')};
+    q('.index').textContent=label;
+    q('.meta small').textContent=blind?'盲听':t.steps+' 步 · CFG '+t.cfg.toFixed(1)+(t.lora?' · LoRA':'');
+    q('.audio svg').style.width=100*t.seconds/max+'%';
+    q('.audio path').setAttribute('d',t.wave.map((v,k)=>'M'+(k*880/t.wave.length)+' '+(100-Math.max(1,v))+'v'+Math.max(2,2*v)).join(''));
+    q('.duration').textContent=t.seconds.toFixed(2)+' s';
+    if(!blind){const n=document.createElement('small');n.textContent='RTF '+t.rtf.toFixed(3);q('.duration').append(n)}
+    r.range.max=max;r.range.setAttribute('aria-label','定位 '+label);
+    r.range.oninput=()=>play(r,Math.min(+r.range.value,t.seconds-0.05));
+    r.btn.onclick=()=>play(r);
+    r.pick.onclick=()=>{if(choices.get(key)===t)choices.delete(key);else choices.set(key,t);buttons()};
+    id('tracks').append(el);return r;
+  });
+  buttons();
+  const modes={reference:'音色参考',continuation:'续读',ref_continuation:'音色参考与续读'};
+  id('status').textContent=blind?'已打乱顺序并隐藏参数。选择偏好后可揭晓。':'种子 '+items[0].seed+'　·　'+items.map((t,i)=>rows[i].label+'  '+t.variant+' ('+modes[t.mode]+')'+(t.limit_reached?' [检查尾音]':'')).join('　 / 　');
+}
+audio.onplay=()=>{buttons();marker()};audio.onpause=buttons;audio.onended=()=>{active=null;buttons();marker()};
+id('loop').onclick=()=>{audio.loop=loop=!loop;id('loop').setAttribute('aria-pressed',String(loop));id('loop').classList.toggle('on',loop)};
+id('blind').onclick=()=>{blind=!blind;id('blind').setAttribute('aria-pressed',String(blind));id('blind').textContent=blind?'揭晓参数':'盲听';show(!blind)};
+id('save').onclick=()=>{
+  if(!choices.size){id('status').textContent='请先选择一个偏好。';return}
+  const payload=[...choices.values()].map(({wave,...rest})=>rest);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download='试听偏好.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+options('prompt','prompt');options('round','repeat');show();
+</script>
+</html>

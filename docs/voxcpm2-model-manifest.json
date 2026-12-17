@@ -1,0 +1,38 @@
+{
+  "model": "openbmb/VoxCPM2",
+  "revision": "bffb3df5a29440629464e5e839f4d214c8714c3d",
+  "files": {
+    "config.json": {
+      "sha256": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c",
+      "bytes": 4336
+    },
+    "tokenizer.json": {
+      "sha256": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20",
+      "bytes": 3676772
+    },
+    "tokenizer_config.json": {
+      "sha256": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b",
+      "bytes": 5059
+    },
+    "special_tokens_map.json": {
+      "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76",
+      "bytes": 1632
+    },
+    "tokenization_voxcpm2.py": {
+      "sha256": "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729",
+      "bytes": 2895
+    },
+    "audiovae.pth": {
+      "sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1",
+      "bytes": 376951122
+    },
+    "model.safetensors": {
+      "sha256": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d",
+      "bytes": 4580080592
+    },
+    "README.md": {
+      "sha256": "7384fad93ce2d98f47d5c3170597f3b31d414c12c92e7fdf3121fa90f19fe29d",
+      "bytes": 7776
+    }
+  }
+}

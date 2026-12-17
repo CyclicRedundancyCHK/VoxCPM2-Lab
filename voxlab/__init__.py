@@ -1,0 +1,1 @@
+"""Independent VoxCPM2 lab."""
