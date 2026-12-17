@@ -1,4 +1,4 @@
-"""Project paths and per-user secrets, independent of any robot installation."""
+"""Project paths and per-user credentials for the local gateway and engine."""
 import os
 from pathlib import Path
 import secrets

@@ -1,9 +1,9 @@
 """Patch vLLM-Omni 0.26's speech WebSocket with explicit cancellation.
 
 The upstream 0.26 handler blocks inside ``input.done`` and only aborts the
-engine after a WebSocket disconnect. VoiceBox's realtime gateway needs
+engine after a WebSocket disconnect. The realtime gateway needs
 ``input.cancel`` / ``session.cancel`` acknowledgement without tearing down the
-whole robot session, so the setup script applies this idempotent source patch.
+WebSocket session, so the setup script applies this idempotent source patch.
 """
 
 from __future__ import annotations

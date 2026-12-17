@@ -1,4 +1,4 @@
-"""The shared Yundou speaker is one project-generated bilingual recording."""
+"""Built-in synthetic bilingual reference for local experiments."""
 from functools import cache
 import hashlib
 from importlib.resources import files
@@ -15,7 +15,7 @@ def reference_audio() -> bytes:
     try:
         wav = asset.read_bytes()
     except OSError:
-        raise AppError("VOICE_REFERENCE_UNAVAILABLE", "云兜默认音色的参考录音不可用。", 503) from None
+        raise AppError("VOICE_REFERENCE_UNAVAILABLE", "内置合成参考音频不可用。", 503) from None
     if hashlib.sha256(wav).hexdigest() != REFERENCE_SHA256:
-        raise AppError("VOICE_REFERENCE_UNAVAILABLE", "云兜默认音色的参考录音校验失败。", 503)
+        raise AppError("VOICE_REFERENCE_UNAVAILABLE", "内置合成参考音频校验失败。", 503)
     return wav

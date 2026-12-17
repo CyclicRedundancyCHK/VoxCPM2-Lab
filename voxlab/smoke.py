@@ -156,7 +156,7 @@ async def run_smoke(output: Path, timing=None):
                 print(json.dumps({'completed':label, **report[label]}), flush=True)
                 return bytes(pcm)
 
-            reference_text = '你好，我是云兜。这是一段用于测试声音克隆的合成录音。'
+            reference_text = '你好，欢迎试听。这是一段用于测试声音克隆的合成录音。'
             reference = await synth('default', reference_text)
             created = await client.post('/v1/voice/profiles', data={'name':'Synthetic model reference',
                 'reference_text':reference_text, 'consent_confirmed':'true'},
@@ -165,7 +165,7 @@ async def run_smoke(output: Path, timing=None):
                 raise RuntimeError('Profile creation: HTTP ' + str(created.status_code))
             profile_id = created.json()['profile']['id']
             report['enrollment'] = {'status':'PASS', 'reference_seconds':created.json()['profile']['duration_seconds']}
-            await synth('clone-http', '欢迎使用云兜机器人。声音克隆和流式合成已经接通。', profile_id)
+            await synth('clone-http', '欢迎使用声音实验室。声音克隆和流式合成已经接通。', profile_id)
             uri = f'ws://127.0.0.1:{port}/v1/voice/tts/stream/ws'
             async with connect(uri, additional_headers=auth, proxy=None, max_size=4*1024*1024) as ws:
                 async def event(kind):
