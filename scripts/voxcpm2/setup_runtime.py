@@ -57,6 +57,22 @@ def seed_packages(env):
         original.replace(package / 'serving_speech_stream.py')
 
 
+def prepare_model(target, cache, entries):
+    # A failed first copy in older releases may have left an empty directory.
+    # Never implicitly replace files in a nonempty installation.
+    if cache is not None or not target.exists() or (target.is_dir() and not any(target.iterdir())):
+        source = cache or Path.home() / '.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots' / REVISION
+        missing = [name for name in entries if not (source / name).is_file()]
+        if missing:
+            raise SystemExit(
+                f'模型缓存不完整：{source}\n缺少 {", ".join(missing)}。\n'
+                f'请按 README 下载 openbmb/VoxCPM2（{REVISION}），'
+                '或用 setup --model-cache 指定包含这些文件的目录。'
+            )
+        install_model(source, target, entries)
+    verify_model(target, entries)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--seed-env', type=Path, help='optional clean Python 3.12 venv with locked dependencies')
@@ -71,10 +87,7 @@ def main():
     entries = approved_files(ROOT)
     with (state / 'manage.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if args.model_cache or not target.exists():
-            source = args.model_cache or (Path.home() / '.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots' / REVISION)
-            install_model(source, target, entries)
-        verify_model(target, entries)
+        prepare_model(target, args.model_cache, entries)
         receipt = state / 'packages-ready.json'
         # A receipt can outlive a deleted venv or a changed lock. Recheck the
         # active prefix against every pin; the receipt is only an output.

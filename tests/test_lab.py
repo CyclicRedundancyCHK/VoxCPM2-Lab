@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from scripts.voxcpm2.model_artifacts import install_model, verify_model
+from scripts.voxcpm2.setup_runtime import REVISION, prepare_model
 from voxlab.errors import AppError
 from voxlab.experiments import Plan, Variant, prepare_segments, save_wav
 from voxlab.gateway import create_app
@@ -38,6 +39,25 @@ def test_verified_copy_is_independent_and_refuses_extras(tmp_path):
     (target/'weights').write_bytes(b'bad')
     with pytest.raises(ValueError, match='MISMATCH'):
         verify_model(target, files)
+
+
+def test_first_setup_retries_empty_model_directory(tmp_path, monkeypatch):
+    monkeypatch.setenv('HOME', str(tmp_path))
+    source = tmp_path / '.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots' / REVISION
+    target = tmp_path / 'models/VoxCPM2'
+    files = {'weights': {'bytes': 3, 'sha256': hashlib.sha256(b'abc').hexdigest()}}
+    with pytest.raises(SystemExit, match='--model-cache'):
+        prepare_model(target, None, files)
+    assert not target.exists()
+    target.mkdir(parents=True)
+    source.mkdir(parents=True)
+    (source / 'weights').write_bytes(b'abc')
+    prepare_model(target, None, files)
+    assert (target / 'weights').read_bytes() == b'abc'
+    (target / 'weights').write_bytes(b'bad')
+    with pytest.raises(ValueError, match='MISMATCH'):
+        prepare_model(target, None, files)
+    assert (target / 'weights').read_bytes() == b'bad'
 
 
 def test_check_consent_before_input():

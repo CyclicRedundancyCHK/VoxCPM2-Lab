@@ -57,7 +57,7 @@ def reference_for(args):
 
 def cli():
     parser = argparse.ArgumentParser(prog='lab.cmd', description='VoxCPM2 独立声音克隆与调优',
-        epilog='另有 setup、test、python、start、status、stop，由 lab.sh 直接处理。')
+        epilog='另有 setup、setup-tests、test、setup-eval、python、start、status、stop，由 lab.sh 直接处理。')
     actions = parser.add_subparsers(dest='action')
     actions.add_parser('doctor', help='检查权重、依赖、源码来源和 GPU')
     actions.add_parser('capabilities', help='核对原生和流式后端可用参数')

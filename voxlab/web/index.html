@@ -72,7 +72,8 @@
     </div>
     <label>模型<select id="adapter"></select></label>
     <label class="check" id="authBox" hidden><input type="checkbox" id="authorised">我已获授权使用这个适配器</label>
-    <label class="check"><input type="checkbox" id="evaluate" checked>离线评估字错率与参考音色相似度</label>
+    <label class="check"><input type="checkbox" id="evaluate">离线评估字错率与参考音色相似度（可选）</label>
+    <p>首次合成可跳过评估。启用前请按 README 安装评估依赖并下载两个评估模型。</p>
     <div class="spread submit"><small id="count"></small><button class="primary"><i data-i="play"></i>开始合成</button></div>
    </form>
    <form id="trainForm" hidden>
